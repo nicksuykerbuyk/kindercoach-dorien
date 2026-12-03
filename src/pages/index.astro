@@ -1,0 +1,231 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Gallery from '../components/sections/Gallery.astro';
+import { Picture } from 'astro:assets';
+
+import imgMeditatie from '../assets/img/Kindercoach-Dorien-2.jpg';
+import imgKnutsel from '../assets/img/Kindercoach-Dorien-Kampen-2.jpg';
+import imgDorien from '../assets/img/Kindercoach-Dorien.jpg';
+import imgYoga from '../assets/img/Kindercoach-Dorien-3.jpg';
+import imgDozen from '../assets/img/Kindercoach-Dorien-5.jpg';
+import imgKamp from '../assets/img/Kindercoach-Dorien-Kampen-3.jpg';
+import imgSpel from '../assets/img/Kindercoach-Dorien-1.jpg';
+import imgHout from '../assets/img/Kindercoach-Dorien-4.jpg';
+import imgTafel from '../assets/img/Kindercoach-Dorien-Kampen-1.jpg';
+
+const themas = [
+  'Een vol hoofdje',
+  'Faalangst',
+  'Perfectionisme',
+  'Gevoelens leren kennen en herkennen',
+  'Weerbaarder worden',
+  'Meer zelfvertrouwen',
+];
+
+const gallery = [
+  { src: imgMeditatie, alt: 'Meisje zit in kleermakerszit op een yogamat en ontspant met de ogen dicht' },
+  { src: imgYoga, alt: 'Kind doet een yogahouding op een mat' },
+  { src: imgHout, alt: 'Kinderhanden werken aan een houten schijfje met draad' },
+  { src: imgDozen, alt: 'Kinderen knutselen samen aan kartonnen doosjes' },
+  { src: imgSpel, alt: 'Kinderen bewegen en spelen samen in een zaal' },
+  { src: imgDorien, alt: 'Dorien lachend samen met een kind' },
+  { src: imgKnutsel, alt: 'Kinderen knutselen aan een tafel tijdens een kampje' },
+  { src: imgTafel, alt: 'Kinderen tekenen en knutselen samen aan tafel tijdens een kampje' },
+];
+---
+
+<BaseLayout>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero__inner">
+      <div class="hero__text stack">
+        <p class="eyebrow">Creatieve kindercoach aan huis in Essen</p>
+        <h1>Welkom bij <span class="hero__name">Kindercoach Dorien</span></h1>
+        <p class="lead">
+          Mijn vuurtje begint echt te branden van aan de slag te gaan met kinderen op een speelse en creatieve manier.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="/ontspanningslesjes/#inschrijven">Inschrijven ontspanningslesjes</a>
+          <a class="btn btn--dark" href="/kampen/#inschrijven">Inschrijven kampen</a>
+        </div>
+      </div>
+
+      <div class="hero__photos" aria-hidden="true">
+        <div class="photo hero__photo hero__photo--main">
+          <Picture src={imgMeditatie} alt="" widths={[360, 540, 720]} sizes="(max-width: 860px) 70vw, 380px" formats={['avif', 'webp']} loading="eager" fetchpriority="high" />
+        </div>
+        <div class="photo hero__photo hero__photo--small">
+          <Picture src={imgKnutsel} alt="" widths={[240, 360, 480]} sizes="220px" formats={['avif', 'webp']} loading="eager" />
+        </div>
+        <span class="hero__dot"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Over mij -->
+  <section id="over-mij" class="section">
+    <div class="container split">
+      <div class="photo about__photo">
+        <Picture src={imgDorien} alt="Dorien lachend samen met een kind" widths={[400, 600, 800]} sizes="(max-width: 860px) 90vw, 480px" formats={['avif', 'webp']} />
+      </div>
+      <div class="stack">
+        <p class="eyebrow">Over mij</p>
+        <h2>Ik ben Dorien, een creatieve duizendpoot</h2>
+        <p>
+          Zelf heb ik twee jongens en een hele fijne man. Samen zitten we ook nog in de autosector. Maar mijn vuurtje
+          begint echt te branden van aan de slag te gaan met kinderen op een speelse en creatieve manier.
+        </p>
+        <p>
+          Mijn praktijk is aan huis en echt mijn happy place. In de vakanties worden er regelmatig kampjes
+          georganiseerd op een kleinschalige manier met oog voor elk kind.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Waarvoor sta ik? -->
+  <section class="section section--alt values">
+    <div class="container split">
+      <div class="stack">
+        <p class="eyebrow">Waarvoor sta ik?</p>
+        <h2>Samen op pad, met veel aandacht en ruimte</h2>
+        <p>
+          Als kindercoach ga ik samen met jullie op pad. Met veel aandacht en ruimte wordt er geluisterd waar jullie of
+          het kind tegenaan loopt. Een vol hoofdje, faalangst of perfectionisme zijn één van de thema's die vaak in de
+          praktijk aan bod komen. Ook op jonge leeftijd alle gevoelens leren kennen en herkennen. Kinderen weerbaarder
+          maken, zelfvertrouwen vergroten.
+        </p>
+        <p class="values__quote">Ik ga op zoek naar het vuurtje in elk kind.</p>
+      </div>
+      <div class="card values__card stack">
+        <h3>Thema's die vaak aan bod komen</h3>
+        <ul class="values__list">
+          {themas.map((t) => <li>{t}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rouwbegeleiding -->
+  <section class="section">
+    <div class="container container--narrow grief stack">
+      <p class="eyebrow">Ligt heel nauw aan mijn hart</p>
+      <h2>Rouwbegeleiding</h2>
+      <p>
+        Rouwbegeleiding in de grote zin van het woord. Iemand dierbaar verliezen of een huisdier, maar ook een verhuis,
+        een scheiding, een nieuwe school.
+      </p>
+      <p>
+        Heb je een overlijden en twijfel je om je kinderen mee naar de dienst te nemen of mee te nemen naar het
+        condoleren? Ook hiervoor sta ik klaar om mee te gaan, de kinderen te begeleiden of de gekste vragen te
+        beantwoorden.
+      </p>
+    </div>
+  </section>
+
+  <!-- Aanbod -->
+  <section id="inschrijven" class="section section--alt">
+    <div class="container stack">
+      <div class="offer__head stack">
+        <p class="eyebrow">Kind inschrijven</p>
+        <h2>Waarvoor wil je je kind inschrijven?</h2>
+      </div>
+      <div class="offer">
+        <article class="card offer__card">
+          <div class="offer__photo">
+            <Picture src={imgDozen} alt="Kinderen knutselen samen aan kartonnen doosjes" widths={[400, 600, 800]} sizes="(max-width: 760px) 90vw, 540px" formats={['avif', 'webp']} />
+          </div>
+          <div class="offer__body stack">
+            <p class="eyebrow">Alohi-methodiek</p>
+            <h3>Ontspanningslesjes</h3>
+            <p>
+              Ontspanningslessen voor lagere schoolkinderen, waarin we gevoelens leren erkennen en herkennen op een
+              losse, speelse en creatieve manier.
+            </p>
+            <p><a class="btn btn--primary" href="/ontspanningslesjes/">Meer info en inschrijven</a></p>
+          </div>
+        </article>
+        <article class="card offer__card">
+          <div class="offer__photo">
+            <Picture src={imgKamp} alt="Kinderen zitten samen op de grond met hun knutselwerkjes" widths={[400, 600, 800]} sizes="(max-width: 760px) 90vw, 540px" formats={['avif', 'webp']} />
+          </div>
+          <div class="offer__body stack">
+            <p class="eyebrow">In de vakanties</p>
+            <h3>Snoezel- froezelkampen</h3>
+            <p>
+              Kleinschalige kampjes waar er plaats en ruimte is voor elk kind, telkens met een ander thema en op een
+              fijne, creatieve manier.
+            </p>
+            <p><a class="btn btn--primary" href="/kampen/">Meer info en inschrijven</a></p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sfeerbeelden -->
+  <section class="section">
+    <div class="container stack">
+      <p class="eyebrow">Sfeerbeelden</p>
+      <h2>Een kijkje in de praktijk en op kamp</h2>
+      <Gallery images={gallery} />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Hero */
+  .hero {
+    position: relative; overflow: hidden;
+    padding-block: var(--space-xl) var(--space-section);
+    background:
+      radial-gradient(circle at 100% 0%, var(--color-accent-soft) 0 32%, transparent 32.2%),
+      radial-gradient(circle at 0% 100%, var(--color-leaf-soft) 0 22%, transparent 22.2%),
+      var(--color-bg-alt);
+  }
+  .hero__inner { display: grid; gap: var(--space-xl); align-items: center; grid-template-columns: 1.15fr 1fr; }
+  .hero h1 { font-size: var(--text-hero); }
+  .hero__name { display: block; color: var(--color-text); background: linear-gradient(transparent 62%, var(--color-accent) 62% 90%, transparent 90%); width: fit-content; }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-s); padding-top: var(--space-s); }
+
+  .hero__photos { position: relative; justify-self: center; width: min(100%, 26rem); aspect-ratio: 4 / 5; }
+  .hero__photo { position: absolute; border: 6px solid var(--color-bg); }
+  .hero__photo--main { inset: 0 12% 8% 0; border-radius: var(--radius-blob); rotate: -2deg; }
+  .hero__photo--small { width: 46%; aspect-ratio: 3 / 4; right: 0; bottom: 0; rotate: 4deg; }
+  .hero__dot { position: absolute; width: 22%; aspect-ratio: 1; border-radius: 50%; background: var(--color-accent); top: -4%; right: 4%; z-index: -1; }
+
+  @media (max-width: 860px) {
+    .hero__inner { grid-template-columns: 1fr; }
+    .hero__photos { width: min(100%, 20rem); }
+  }
+
+  /* Over mij */
+  .about__photo { aspect-ratio: 1; max-width: 30rem; border-radius: var(--radius-blob); }
+
+  /* Waarvoor sta ik */
+  .values__quote {
+    font-family: var(--font-heading); font-size: var(--text-l); font-weight: 700;
+    padding-left: var(--space-s); border-left: 4px solid var(--color-accent);
+  }
+  .values__card { padding: var(--space-l); }
+  .values__list { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+  .values__list li {
+    padding: 0.5em 1em; border-radius: var(--radius-button);
+    background: var(--color-accent-soft); font-weight: 700;
+  }
+  .values__list li:nth-child(3n + 2) { background: var(--color-leaf-soft); }
+
+  /* Rouwbegeleiding */
+  .grief { text-align: center; }
+  .grief p:not(.eyebrow) { font-size: var(--text-l); line-height: 1.6; }
+
+  /* Aanbod */
+  .offer__head { text-align: center; }
+  .offer { display: grid; gap: var(--space-l); grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); margin-top: var(--space-l); }
+  .offer__card { overflow: hidden; display: flex; flex-direction: column; }
+  .offer__photo { aspect-ratio: 16 / 10; overflow: hidden; }
+  .offer__photo img { width: 100%; height: 100%; object-fit: cover; }
+  .offer__body { padding: var(--space-l); --stack-space: var(--space-s); flex: 1; }
+  .offer__body > :last-child { margin-top: auto; padding-top: var(--space-s); }
+  .offer__body { display: flex; flex-direction: column; }
+</style>

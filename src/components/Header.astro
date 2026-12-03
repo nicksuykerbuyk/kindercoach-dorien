@@ -1,0 +1,106 @@
+---
+import { site } from '../site.config';
+
+const current = Astro.url.pathname;
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a href="/" class="site-header__logo" aria-label={`${site.name} – naar de homepage`}>
+      <svg class="site-header__sun" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="9" />
+        <g stroke-width="3" stroke-linecap="round">
+          <line x1="20" y1="3" x2="20" y2="7" /><line x1="20" y1="33" x2="20" y2="37" />
+          <line x1="3" y1="20" x2="7" y2="20" /><line x1="33" y1="20" x2="37" y2="20" />
+          <line x1="8" y1="8" x2="10.8" y2="10.8" /><line x1="29.2" y1="29.2" x2="32" y2="32" />
+          <line x1="8" y1="32" x2="10.8" y2="29.2" /><line x1="29.2" y1="10.8" x2="32" y2="8" />
+        </g>
+      </svg>
+      <span><small>Kindercoach</small> Dorien</span>
+    </a>
+
+    <button class="site-header__toggle" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Menu</span>
+      <span class="site-header__burger" aria-hidden="true"></span>
+    </button>
+
+    <nav id="site-nav" class="site-nav" aria-label="Hoofdmenu">
+      <ul>
+        {site.nav.map((item) => (
+          <li>
+            <a href={item.href} aria-current={item.href === current ? 'page' : undefined}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+      {site.headerCta && <a class="btn btn--primary" href={site.headerCta.href}>{site.headerCta.label}</a>}
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.site-header__toggle');
+  const nav = document.getElementById('site-nav');
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!open));
+    nav?.classList.toggle('is-open', !open);
+  });
+  nav?.querySelectorAll('a').forEach((a) =>
+    a.addEventListener('click', () => {
+      toggle?.setAttribute('aria-expanded', 'false');
+      nav.classList.remove('is-open');
+    }),
+  );
+</script>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--color-bg) 92%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .site-header__inner {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--space-m);
+    min-height: var(--header-height);
+  }
+  .site-header__logo {
+    display: inline-flex; align-items: center; gap: 0.55rem;
+    font-family: var(--font-heading); font-weight: 700; font-size: var(--text-l); line-height: 1;
+    text-decoration: none; color: var(--color-text);
+  }
+  .site-header__logo small { display: block; font-size: 0.55em; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-strong); margin-bottom: 0.2em; }
+  .site-header__sun { width: 2.4rem; height: 2.4rem; fill: var(--color-accent); stroke: var(--color-accent); transition: transform 0.6s; }
+  .site-header__logo:hover .site-header__sun { transform: rotate(45deg); }
+
+  .site-nav { display: flex; align-items: center; gap: var(--space-m); }
+  .site-nav ul { display: flex; gap: var(--space-m); list-style: none; padding: 0; }
+  .site-nav ul a { color: var(--color-text); text-decoration: none; font-weight: 700; padding-block: 0.3em; border-bottom: 2px solid transparent; }
+  .site-nav ul a:hover, .site-nav ul a[aria-current='page'] { color: var(--color-text); border-bottom-color: var(--color-accent); }
+
+  .site-header__toggle { display: none; background: none; border: 0; padding: 0.75rem; cursor: pointer; }
+  .site-header__burger, .site-header__burger::before, .site-header__burger::after {
+    display: block; width: 24px; height: 2px; background: currentColor; position: relative; transition: transform 0.2s;
+  }
+  .site-header__burger::before, .site-header__burger::after { content: ''; position: absolute; }
+  .site-header__burger::before { top: -7px; }
+  .site-header__burger::after { top: 7px; }
+  [aria-expanded='true'] .site-header__burger { background: transparent; }
+  [aria-expanded='true'] .site-header__burger::before { transform: translateY(7px) rotate(45deg); }
+  [aria-expanded='true'] .site-header__burger::after { transform: translateY(-7px) rotate(-45deg); }
+
+  @media (max-width: 920px) {
+    .site-header__toggle { display: block; }
+    .site-nav {
+      display: none;
+      position: absolute; top: 100%; left: 0; right: 0;
+      flex-direction: column; align-items: stretch;
+      padding: var(--space-m) var(--gutter) var(--space-l);
+      background: var(--color-bg);
+      border-bottom: 1px solid var(--color-border);
+      box-shadow: var(--shadow-m);
+    }
+    .site-nav.is-open { display: flex; }
+    .site-nav ul { flex-direction: column; gap: var(--space-s); }
+  }
+</style>

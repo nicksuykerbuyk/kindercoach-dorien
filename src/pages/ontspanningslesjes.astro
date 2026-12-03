@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import SignupSection from '../components/sections/SignupSection.astro';
+import imgDozen from '../assets/img/Kindercoach-Dorien-5.jpg';
+---
+
+<BaseLayout
+  title="Ontspanningslesjes"
+  description="Ontspanningslessen voor lagere schoolkinderen volgens de Alohi-methodiek: gevoelens erkennen en herkennen op een speelse, creatieve manier. Schrijf je kind in."
+>
+  <PageHero
+    eyebrow="Alohi-methodiek"
+    title="Ontspanningslesjes"
+    image={imgDozen}
+    imageAlt="Kinderen knutselen samen aan kartonnen doosjes"
+    button={{ label: 'Schrijf je kind hier in', href: '#inschrijven' }}
+  >
+    <p class="lead">
+      Sinds september van dit jaar geef ik ontspanningslessen aan lagere schoolkinderen volgens de methodiek van
+      Alohi. Hierbij focussen we op het versterken van het erkennen en herkennen van gevoelens op een losse, vlotte,
+      speelse en creatieve manier.
+    </p>
+    <p>Tijdens vakantieperiodes organiseer ik regelmatig meerdaagse kleinschalige <a href="/kampen/">kampjes</a>.</p>
+  </PageHero>
+
+  <SignupSection form="lesjes" />
+</BaseLayout>

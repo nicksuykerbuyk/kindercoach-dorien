@@ -1,0 +1,65 @@
+/*
+ * Huisstijl Kindercoach Dorien.
+ * Vertrekt van het oker-geel van de oude site (#f0b41d), maar met donkere tekst op geel
+ * (wit op geel was slecht leesbaar) en een warme, zachte achtergrond.
+ *
+ * Lettertypes: Cabin (koppen, zoals op de oude site) en Nunito (lopende tekst),
+ * zelf gehost via astro.config.mjs.
+ */
+
+:root {
+  /* Kleuren */
+  --color-primary: #2b2929;          /* warm antraciet uit de oude hero */
+  --color-primary-contrast: #fffaf0;
+  --color-accent: #f0b41d;           /* het geel van Dorien */
+  --color-accent-strong: #8f6400;    /* donker oker: leesbaar op lichte achtergrond */
+  --color-accent-soft: #fdf0cc;
+  --color-accent-contrast: #2b2929;
+  --color-leaf: #6b8a5a;             /* zacht groen, sparzaam gebruikt */
+  --color-leaf-soft: #e7eedf;
+  --color-text: #2b2929;
+  --color-text-muted: #6a625a;
+  --color-bg: #fffcf6;
+  --color-bg-alt: #fbf4e6;
+  --color-border: #eadfc9;
+  --color-success: #3f7a4a;
+  --color-error: #b3261e;
+
+  /* Lettertypes */
+  --font-body: var(--font-brand-body);
+  --font-heading: var(--font-brand-heading);
+  --font-weight-heading: 700;
+  --line-height-body: 1.7;
+  --line-height-heading: 1.15;
+
+  /* Typografische schaal (vloeiend tussen mobiel en desktop) */
+  --text-s: clamp(0.875rem, 0.85rem + 0.1vw, 0.938rem);
+  --text-m: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --text-l: clamp(1.2rem, 1.1rem + 0.45vw, 1.4rem);
+  --text-xl: clamp(1.6rem, 1.3rem + 1.2vw, 2.4rem);
+  --text-xxl: clamp(2.1rem, 1.6rem + 2vw, 3.25rem);
+  --text-hero: clamp(2.4rem, 1.7rem + 3vw, 4rem);
+
+  /* Spacing (vloeiend) */
+  --space-xs: clamp(0.5rem, 0.45rem + 0.2vw, 0.625rem);
+  --space-s: clamp(0.75rem, 0.7rem + 0.25vw, 1rem);
+  --space-m: clamp(1.25rem, 1.1rem + 0.6vw, 1.75rem);
+  --space-l: clamp(2rem, 1.7rem + 1.2vw, 3rem);
+  --space-xl: clamp(3rem, 2.4rem + 2.4vw, 5rem);
+  --space-section: clamp(4rem, 3rem + 4vw, 7rem);
+
+  /* Vorm */
+  --radius-s: 8px;
+  --radius-m: 14px;
+  --radius-l: 28px;
+  --radius-blob: 42% 58% 55% 45% / 48% 42% 58% 52%;
+  --radius-button: 999px;
+  --shadow-s: 0 1px 3px rgb(60 40 10 / 0.08);
+  --shadow-m: 0 14px 34px rgb(60 40 10 / 0.1);
+
+  /* Layout */
+  --container-width: 1160px;
+  --container-narrow: 760px;
+  --gutter: clamp(1rem, 0.6rem + 2vw, 2rem);
+  --header-height: 76px;
+}

@@ -1,0 +1,5 @@
+# Doorverwijzingen (301) van oude WordPress-URL's.
+# De pagina's /ontspanningslesjes/ en /kampen/ behouden hun adres.
+/cookiebeleid-eu/ /privacy/ 301
+/cookiebeleid-eu /privacy/ 301
+/home/ / 301

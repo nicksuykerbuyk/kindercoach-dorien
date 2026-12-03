@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import SignupSection from '../components/sections/SignupSection.astro';
+import { Picture } from 'astro:assets';
+import imgKamp from '../assets/img/Kindercoach-Dorien-Kampen-3.jpg';
+import imgTafel from '../assets/img/Kindercoach-Dorien-Kampen-1.jpg';
+import imgKnutsel from '../assets/img/Kindercoach-Dorien-Kampen-2.jpg';
+import { site } from '../site.config';
+
+const dag = [
+  { title: 'Een fijn verhaal', text: 'De dag begint met een fijn verhaal en vandaar vertrekken we op een bijzondere reis samen.' },
+  { title: 'Creatief aan de slag', text: 'We gaan telkens met een ander thema aan de slag op een fijne en creatieve manier.' },
+  { title: 'Rust en yoga', text: 'Er is ook ruimte voor rustmomentjes en yogamomentjes.' },
+  { title: 'Gezond tussendoor', text: 'Er wordt water en 2 gezonde tussendoortjes aangeboden.' },
+];
+---
+
+<BaseLayout
+  title="Snoezel- froezelkampen"
+  description="Kleinschalige kampjes in de vakanties in Essen, met plaats en ruimte voor elk kind. Creatief, met rust- en yogamomentjes. Schrijf je kind in."
+>
+  <PageHero
+    eyebrow="Kampen"
+    title="Snoezel- froezelkampen"
+    image={imgKamp}
+    imageAlt="Kinderen zitten samen op de grond met hun knutselwerkjes"
+    button={{ label: 'Schrijf je kind hier in', href: '#inschrijven' }}
+  >
+    <p class="lead">
+      We organiseren kleinschalige kampjes waar er plaats en ruimte is voor elk kind.
+    </p>
+    <p>
+      Hier is het de bedoeling de kinderen superfijne, creatieve momenten te laten beleven, waar ook ruimte is voor
+      rustmomentjes en yogamomentjes.
+    </p>
+  </PageHero>
+
+  <section class="section">
+    <div class="container split">
+      <div class="stack">
+        <p class="eyebrow">Een kampdag</p>
+        <h2>Zo ziet een dag eruit</h2>
+        <ol class="day">
+          {dag.map((d) => (
+            <li>
+              <strong>{d.title}</strong>
+              <span>{d.text}</span>
+            </li>
+          ))}
+        </ol>
+        <p>
+          Mochten er nog vragen zijn, dan mag je steeds een mailtje sturen naar{' '}
+          <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.
+        </p>
+      </div>
+      <div class="camp-photos">
+        <div class="photo"><Picture src={imgTafel} alt="Kinderen tekenen en knutselen samen aan tafel tijdens een kampje" widths={[300, 450, 600]} sizes="(max-width: 760px) 45vw, 260px" formats={['avif', 'webp']} /></div>
+        <div class="photo"><Picture src={imgKnutsel} alt="Kinderen knutselen aan een tafel tijdens een kampje" widths={[300, 450, 600]} sizes="(max-width: 760px) 45vw, 260px" formats={['avif', 'webp']} /></div>
+      </div>
+    </div>
+  </section>
+
+  <SignupSection form="kampen" />
+</BaseLayout>
+
+<style>
+  .day { list-style: none; padding: 0; counter-reset: dag; display: grid; gap: var(--space-m); }
+  .day li { counter-increment: dag; display: grid; grid-template-columns: auto 1fr; column-gap: var(--space-s); }
+  .day li::before {
+    content: counter(dag); grid-row: span 2;
+    display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%;
+    background: var(--color-accent); color: var(--color-accent-contrast);
+    font-family: var(--font-heading); font-weight: 700;
+  }
+  .day strong { font-family: var(--font-heading); font-size: var(--text-l); }
+  .camp-photos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-s); align-items: start; }
+  .camp-photos .photo { aspect-ratio: 3 / 4; }
+  .camp-photos .photo:nth-child(2) { margin-top: var(--space-xl); }
+</style>

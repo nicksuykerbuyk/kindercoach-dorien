@@ -1,0 +1,72 @@
+---
+/**
+ * Inschrijvingssectie: formulier links, gegevens van Dorien rechts.
+ * Krijgt id="inschrijven", zodat de knoppen "Schrijf je kind hier in" werken.
+ */
+import InschrijvingForm from '../InschrijvingForm.astro';
+import { site } from '../../site.config';
+import type { forms } from '../../forms';
+
+interface Props {
+  form: keyof typeof forms;
+  title?: string;
+}
+
+const { form, title = 'Schrijf je kind in' } = Astro.props;
+const { contact } = site;
+---
+
+<section id="inschrijven" class="section section--alt">
+  <div class="container signup">
+    <div class="card signup__form stack">
+      <h2>{title}</h2>
+      <p class="signup__note">Velden met een * zijn verplicht.</p>
+      <InschrijvingForm form={form} />
+    </div>
+
+    <aside class="signup__info stack" aria-labelledby="gegevens-titel">
+      <h2 id="gegevens-titel">Mijn gegevens</h2>
+      <ul class="signup__details">
+        <li>
+          <span class="signup__icon" aria-hidden="true">☎</span>
+          <span><strong>Telefoon</strong><a href={`tel:${contact.phone.replace(/[^+\d]/g, '')}`}>{contact.phone}</a></span>
+        </li>
+        <li>
+          <span class="signup__icon" aria-hidden="true">✉</span>
+          <span><strong>E-mail</strong><a href={`mailto:${contact.email}`}>{contact.email}</a></span>
+        </li>
+        <li>
+          <span class="signup__icon" aria-hidden="true">⌂</span>
+          <span><strong>Adres</strong>{contact.address.street}<br />{contact.address.postalCode} {contact.address.city}, België</span>
+        </li>
+        <li>
+          <span class="signup__icon" aria-hidden="true">€</span>
+          <span><strong>Rekeningnummer</strong>{contact.iban}</span>
+        </li>
+        <li>
+          <span class="signup__icon" aria-hidden="true">#</span>
+          <span><strong>Ondernemingsnummer</strong>{contact.vat}</span>
+        </li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .signup { display: grid; gap: var(--space-l); grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); align-items: start; }
+  .signup__form { padding: var(--space-l); }
+  .signup__note { font-size: var(--text-s); color: var(--color-text-muted); --stack-space: var(--space-xs); }
+  .signup__info { position: sticky; top: calc(var(--header-height) + var(--space-m)); }
+  .signup__details { list-style: none; padding: 0; display: grid; gap: var(--space-m); }
+  .signup__details li { display: grid; grid-template-columns: auto 1fr; gap: var(--space-s); align-items: start; }
+  .signup__details strong { display: block; font-size: var(--text-s); text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-text-muted); }
+  .signup__icon {
+    display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%;
+    background: var(--color-accent); color: var(--color-accent-contrast); font-weight: 800;
+  }
+  @media (max-width: 900px) {
+    .signup { grid-template-columns: 1fr; }
+    .signup__info { position: static; order: -1; }
+    .signup__form { padding: var(--space-m); }
+  }
+</style>
