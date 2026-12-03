@@ -13,6 +13,8 @@ interface Props {
   image?: string;
   noindex?: boolean;
   schema?: Record<string, unknown> | Record<string, unknown>[];
+  /** De pagina begint met een banner waar de header overheen ligt */
+  overlay?: boolean;
 }
 
 const props = Astro.props;
@@ -32,11 +34,15 @@ const props = Astro.props;
   </head>
   <body>
     <a class="skip-link" href="#main">Naar de inhoud</a>
-    <Header />
-    <main id="main">
+    <Header overlay={props.overlay} />
+    <main id="main" class:list={[!props.overlay && 'main--offset']}>
       <slot />
     </main>
     <Footer />
     <CookieBanner />
   </body>
 </html>
+
+<style>
+  .main--offset { padding-top: var(--header-height); }
+</style>

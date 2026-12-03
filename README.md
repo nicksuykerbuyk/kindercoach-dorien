@@ -3,6 +3,7 @@
 Statische site van [kindercoachdorien.be](https://kindercoachdorien.be), nagebouwd van de oude WordPress-site (Themify) op basis van de Billie Branding Astro-starter.
 
 - **Preview:** https://kindercoach-dorien.nick-c6f.workers.dev — elke push naar `main` wordt automatisch gepubliceerd via Cloudflare Workers Builds.
+- **Opbouw:** dezelfde als de oude site (banner met bospad, "Over mij", galerij, formulier met "Mijn gegevens"), enkel verfrist.
 - **Pagina's:** Home (`/`), Ontspanningslesjes (`/ontspanningslesjes/`), Kampen (`/kampen/`), Privacy, Bedankt, 404. Het oude cookiebeleid verwijst door naar `/privacy/`.
 - **Inschrijvingsformulieren:** velden in `src/forms.ts` (zelfde velden als op de oude site), verwerkt door `src/pages/api/contact.ts`, verstuurd via de MXroute-mailbox `info@kindercoachdorien.be` (`everest.mxrouting.net`).
 - **Nog te doen vóór de livegang:** Secrets `SMTP_PASSWORD` en `TURNSTILE_SECRET_KEY` in Cloudflare, echte Turnstile-site key in `site.config.ts`, `live: true` in `site.config.ts`, domein bij `routes` in `wrangler.jsonc`.

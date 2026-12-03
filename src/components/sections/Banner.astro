@@ -1,0 +1,44 @@
+---
+/**
+ * Banner bovenaan elke pagina, zoals op de oude site:
+ * bospad-foto met donker-geel verloop, witte titel en gele knoppen.
+ */
+import { getImage } from 'astro:assets';
+import banner from '../../assets/img/natuurkampeerterreinen-banner.webp';
+
+interface Props {
+  title: string;
+  buttons?: { label: string; href: string }[];
+  /** id voor de knoppenrij (bv. "inschrijven" op de homepage) */
+  buttonsId?: string;
+}
+
+const { title, buttons = [], buttonsId } = Astro.props;
+const bg = await getImage({ src: banner, format: 'webp' });
+---
+
+<section class="banner" style={`--banner-image: url(${bg.src})`}>
+  <div class="container banner__inner">
+    <h1>{title}</h1>
+    <div class="banner__text"><slot /></div>
+    {buttons.length > 0 && (
+      <div class="banner__buttons" id={buttonsId}>
+        {buttons.map((b) => <a class="btn btn--primary" href={b.href}>{b.label}</a>)}
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .banner {
+    color: var(--color-primary-contrast);
+    background: var(--hero-overlay), var(--banner-image) center / cover no-repeat, var(--color-primary);
+    padding-block: calc(var(--header-height) + var(--space-xl)) var(--space-xl);
+  }
+  .banner__inner { display: grid; gap: var(--space-m); }
+  .banner h1 { font-size: var(--text-hero); font-weight: 700; }
+  .banner__text { max-width: 62ch; font-size: var(--text-l); line-height: 1.65; }
+  .banner__text:empty { display: none; }
+  .banner__text :global(p + p) { margin-top: 0.8em; }
+  .banner__buttons { display: flex; flex-wrap: wrap; gap: var(--space-s); padding-top: var(--space-xs); scroll-margin-top: calc(var(--header-height) + var(--space-xl)); }
+</style>

@@ -1,28 +1,40 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/sections/PageHero.astro';
+import Banner from '../components/sections/Banner.astro';
 import SignupSection from '../components/sections/SignupSection.astro';
+import { Picture } from 'astro:assets';
 import imgDozen from '../assets/img/Kindercoach-Dorien-5.jpg';
 ---
 
 <BaseLayout
+  overlay
   title="Ontspanningslesjes"
   description="Ontspanningslessen voor lagere schoolkinderen volgens de Alohi-methodiek: gevoelens erkennen en herkennen op een speelse, creatieve manier. Schrijf je kind in."
 >
-  <PageHero
-    eyebrow="Alohi-methodiek"
-    title="Ontspanningslesjes"
-    image={imgDozen}
-    imageAlt="Kinderen knutselen samen aan kartonnen doosjes"
-    button={{ label: 'Schrijf je kind hier in', href: '#inschrijven' }}
-  >
-    <p class="lead">
-      Sinds september van dit jaar geef ik ontspanningslessen aan lagere schoolkinderen volgens de methodiek van
-      Alohi. Hierbij focussen we op het versterken van het erkennen en herkennen van gevoelens op een losse, vlotte,
-      speelse en creatieve manier.
-    </p>
-    <p>Tijdens vakantieperiodes organiseer ik regelmatig meerdaagse kleinschalige <a href="/kampen/">kampjes</a>.</p>
-  </PageHero>
+  <Banner title="Ontspanningslesjes" buttons={[{ label: 'Schrijf je kind hier in', href: '#inschrijven' }]} />
+
+  <section class="section">
+    <div class="container split">
+      <div class="split__photo">
+        <Picture src={imgDozen} alt="Kinderen knutselen samen aan kartonnen doosjes" widths={[400, 600]} sizes="(max-width: 860px) 90vw, 560px" formats={['avif', 'webp']} />
+      </div>
+      <div class="prose">
+        <p class="kicker">Alohi-methodiek</p>
+        <h2>Ontspanningslesjes</h2>
+        <p>
+          Sinds september van dit jaar geef ik ontspanningslessen aan lagere schoolkinderen volgens de methodiek van
+          Alohi. Hierbij focussen we op het versterken van het erkennen en herkennen van gevoelens op een losse, vlotte,
+          speelse en creatieve manier. Tijdens vakantieperiodes organiseer ik regelmatig meerdaagse kleinschalige{' '}
+          <a href="/kampen/">kampjes</a>.
+        </p>
+      </div>
+    </div>
+  </section>
 
   <SignupSection form="lesjes" />
 </BaseLayout>
+
+<style>
+  .prose .kicker + h2 { margin-top: 0.4em; }
+  @media (max-width: 860px) { .split__photo { order: 1; } }
+</style>

@@ -11,9 +11,6 @@ export type Field = {
   required?: boolean;
   options?: string[];
   autocomplete?: string;
-  /** Twee velden naast elkaar op grotere schermen */
-  half?: boolean;
-  hint?: string;
 };
 
 export type FormDef = {
@@ -27,22 +24,19 @@ export type FormDef = {
   fields: Field[];
 };
 
-const kind: Field[] = [
-  { name: 'naam_kind', label: 'Naam van het kind', type: 'text', required: true, half: true },
-  { name: 'geboortedatum', label: 'Geboortedatum', type: 'date', required: true, half: true },
+/** Gemeenschappelijke velden. `ouders` = of de gegevens van mama en papa verplicht zijn. */
+const kind = (ouders: boolean): Field[] => [
+  { name: 'naam_kind', label: 'Naam van het kind', type: 'text', required: true },
   { name: 'adres', label: 'Adres', type: 'text', required: true, autocomplete: 'street-address' },
-  { name: 'gegevens_mama', label: 'Gegevens mama', type: 'text', half: true },
-  { name: 'gegevens_papa', label: 'Gegevens papa', type: 'text', half: true },
-  { name: 'email', label: 'E-mailadres', type: 'email', required: true, autocomplete: 'email', half: true },
-  { name: 'telefoon', label: 'Telefoonnummer', type: 'tel', required: true, autocomplete: 'tel', half: true },
+  { name: 'geboortedatum', label: 'Geboortedatum', type: 'date', required: true },
+  { name: 'gegevens_mama', label: 'Gegevens mama', type: 'text', required: ouders },
+  { name: 'gegevens_papa', label: 'Gegevens papa', type: 'text', required: ouders },
+  { name: 'email', label: 'E-mailadres', type: 'email', required: true, autocomplete: 'email' },
+  { name: 'telefoon', label: 'Telefoonnummer', type: 'tel', required: true, autocomplete: 'tel' },
   { name: 'reden', label: 'Reden van inschrijving', type: 'text', required: true },
 ];
 
-const slot: Field[] = [
-  { name: 'allergieen', label: 'Allergieën', type: 'text' },
-  { name: 'rekeningnummer', label: 'Rekeningnummer voor kortingen of terugbetalingen', type: 'text' },
-  { name: 'extra', label: 'Extra informatie (optioneel)', type: 'textarea' },
-];
+const extra: Field = { name: 'extra', label: 'Extra informatie (optioneel)', type: 'textarea' };
 
 export const forms: Record<string, FormDef> = {
   lesjes: {
@@ -50,8 +44,9 @@ export const forms: Record<string, FormDef> = {
     subject: 'Nieuwe inschrijving ontspanningslesjes',
     nameField: 'naam_kind',
     emailField: 'email',
+    // Zelfde velden en verplichte velden als het Contact Form 7-formulier op de oude site
     fields: [
-      ...kind,
+      ...kind(true),
       {
         name: 'groep',
         label: 'Plaats',
@@ -59,9 +54,11 @@ export const forms: Record<string, FormDef> = {
         required: true,
         options: ['Kleuters', '1e, 2e en 3e leerjaar', '4e, 5e en 6e leerjaar'],
       },
-      { name: 'school', label: 'School', type: 'text', required: true, half: true },
-      { name: 'uitpasnummer', label: 'Uitpasnummer (kansentarief)', type: 'text', half: true },
-      ...slot,
+      { name: 'school', label: 'School', type: 'text', required: true },
+      { name: 'allergieen', label: 'Allergieën', type: 'text', required: true },
+      { name: 'uitpasnummer', label: 'Uitpasnummer (kansentarief)', type: 'text', required: true },
+      { name: 'rekeningnummer', label: 'Rekeningnummer voor kortingen of terugbetalingen', type: 'text', required: true },
+      extra,
     ],
   },
   kampen: {
@@ -69,6 +66,12 @@ export const forms: Record<string, FormDef> = {
     subject: 'Inschrijving kampje',
     nameField: 'naam_kind',
     emailField: 'email',
-    fields: [...kind, ...slot],
+    // Zelfde velden als het Themify-formulier op de oude kampenpagina
+    fields: [
+      ...kind(false),
+      { name: 'allergieen', label: 'Allergieën', type: 'text' },
+      { name: 'rekeningnummer', label: 'Rekeningnummer voor kortingen of terugbetalingen', type: 'text' },
+      extra,
+    ],
   },
 };

@@ -37,12 +37,14 @@ export const site = {
   /** Hoofdmenu. Volgorde = volgorde in de header. */
   nav: [
     { label: 'Home', href: '/' },
-    { label: 'Over mij', href: '/#over-mij' },
     { label: 'Ontspanningslesjes', href: '/ontspanningslesjes/' },
     { label: 'Kampen', href: '/kampen/' },
   ],
 
-  /** Knop rechts in de header (optioneel, zet op null om te verbergen) */
+  /**
+   * Knop rechts in de header (optioneel, zet op null om te verbergen).
+   * Op pagina's met een inschrijvingsformulier springt hij naar dat formulier.
+   */
   headerCta: { label: 'Kind inschrijven', href: '/#inschrijven' } as { label: string; href: string } | null,
 
   socials: {

@@ -1,44 +1,42 @@
 /*
  * Huisstijl Kindercoach Dorien.
- * Vertrekt van het oker-geel van de oude site (#f0b41d), maar met donkere tekst op geel
- * (wit op geel was slecht leesbaar) en een warme, zachte achtergrond.
- *
- * Lettertypes: Cabin (koppen, zoals op de oude site) en Nunito (lopende tekst),
- * zelf gehost via astro.config.mjs.
+ * Dezelfde stijl als de oude WordPress-site (geel #f0b41d, Cabin voor koppen,
+ * Public Sans voor tekst, bospad-banner met donker-geel verloop), alleen verfijnd.
  */
 
 :root {
   /* Kleuren */
-  --color-primary: #2b2929;          /* warm antraciet uit de oude hero */
-  --color-primary-contrast: #fffaf0;
-  --color-accent: #f0b41d;           /* het geel van Dorien */
-  --color-accent-strong: #8f6400;    /* donker oker: leesbaar op lichte achtergrond */
-  --color-accent-soft: #fdf0cc;
+  --color-primary: #2b2929;
+  --color-primary-contrast: #ffffff;
+  --color-accent: #f0b41d;
+  --color-accent-hover: #dba00b;
+  --color-accent-strong: #a87800;    /* geel als tekst op wit */
   --color-accent-contrast: #2b2929;
-  --color-leaf: #6b8a5a;             /* zacht groen, sparzaam gebruikt */
-  --color-leaf-soft: #e7eedf;
   --color-text: #2b2929;
-  --color-text-muted: #6a625a;
-  --color-bg: #fffcf6;
-  --color-bg-alt: #fbf4e6;
-  --color-border: #eadfc9;
+  --color-text-muted: #5f5a55;
+  --color-bg: #ffffff;
+  --color-bg-alt: #f4f2ef;
+  --color-border: #dedad4;
   --color-success: #3f7a4a;
   --color-error: #b3261e;
+
+  /* Verloop over de banner, zoals op de oude site */
+  --hero-overlay: linear-gradient(115deg, rgb(43 41 41 / 0.88) 0%, rgb(43 41 41 / 0.55) 45%, rgb(240 180 29 / 0.6) 100%);
 
   /* Lettertypes */
   --font-body: var(--font-brand-body);
   --font-heading: var(--font-brand-heading);
-  --font-weight-heading: 700;
+  --font-weight-heading: 600;
   --line-height-body: 1.7;
   --line-height-heading: 1.15;
 
   /* Typografische schaal (vloeiend tussen mobiel en desktop) */
   --text-s: clamp(0.875rem, 0.85rem + 0.1vw, 0.938rem);
-  --text-m: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
-  --text-l: clamp(1.2rem, 1.1rem + 0.45vw, 1.4rem);
-  --text-xl: clamp(1.6rem, 1.3rem + 1.2vw, 2.4rem);
-  --text-xxl: clamp(2.1rem, 1.6rem + 2vw, 3.25rem);
-  --text-hero: clamp(2.4rem, 1.7rem + 3vw, 4rem);
+  --text-m: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
+  --text-l: clamp(1.125rem, 1.05rem + 0.35vw, 1.3rem);
+  --text-xl: clamp(1.75rem, 1.45rem + 1.2vw, 2.5rem);
+  --text-xxl: clamp(2.25rem, 1.7rem + 2.4vw, 3.75rem);
+  --text-hero: var(--text-xxl);
 
   /* Spacing (vloeiend) */
   --space-xs: clamp(0.5rem, 0.45rem + 0.2vw, 0.625rem);
@@ -46,20 +44,19 @@
   --space-m: clamp(1.25rem, 1.1rem + 0.6vw, 1.75rem);
   --space-l: clamp(2rem, 1.7rem + 1.2vw, 3rem);
   --space-xl: clamp(3rem, 2.4rem + 2.4vw, 5rem);
-  --space-section: clamp(4rem, 3rem + 4vw, 7rem);
+  --space-section: clamp(3.5rem, 2.8rem + 3vw, 6rem);
 
   /* Vorm */
-  --radius-s: 8px;
-  --radius-m: 14px;
-  --radius-l: 28px;
-  --radius-blob: 42% 58% 55% 45% / 48% 42% 58% 52%;
+  --radius-s: 4px;
+  --radius-m: 6px;
+  --radius-l: 10px;
   --radius-button: 999px;
-  --shadow-s: 0 1px 3px rgb(60 40 10 / 0.08);
-  --shadow-m: 0 14px 34px rgb(60 40 10 / 0.1);
+  --shadow-s: 0 1px 3px rgb(0 0 0 / 0.08);
+  --shadow-m: 0 10px 30px rgb(0 0 0 / 0.1);
 
   /* Layout */
   --container-width: 1160px;
   --container-narrow: 760px;
   --gutter: clamp(1rem, 0.6rem + 2vw, 2rem);
-  --header-height: 76px;
+  --header-height: 80px;
 }

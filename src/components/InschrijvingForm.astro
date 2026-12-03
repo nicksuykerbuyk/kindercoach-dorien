@@ -22,10 +22,10 @@ const def = forms[Astro.props.form];
     <label>Laat dit veld leeg <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
   </div>
 
-  <div class="signup-form__grid">
+  <div class="signup-form__fields">
     {def.fields.map((f) =>
       f.type === 'radio' ? (
-        <fieldset class="signup-form__full">
+        <fieldset>
           <legend>{f.label}{f.required && ' *'}</legend>
           <div class="signup-form__options">
             {f.options!.map((o, i) => (
@@ -37,7 +37,7 @@ const def = forms[Astro.props.form];
           </div>
         </fieldset>
       ) : (
-        <label class:list={[!f.half && 'signup-form__full']}>
+        <label>
           <span>{f.label}{f.required && ' *'}</span>
           {f.type === 'textarea' ? (
             <textarea name={f.name} rows="5" maxlength="5000" required={f.required}></textarea>
@@ -56,7 +56,7 @@ const def = forms[Astro.props.form];
 
   <div class="cf-turnstile" data-sitekey={site.form.turnstileSiteKey} data-language="nl"></div>
 
-  <button type="submit" class="btn btn--primary">Verstuur inschrijving</button>
+  <button type="submit" class="btn btn--primary">Verstuur</button>
   <p class="signup-form__status" role="status" aria-live="polite"></p>
 </form>
 
@@ -104,34 +104,29 @@ const def = forms[Astro.props.form];
 
 <style>
   .signup-form { display: grid; gap: var(--space-m); }
-  .signup-form__grid { display: grid; gap: var(--space-m) var(--space-s); grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .signup-form__full { grid-column: 1 / -1; }
-  @media (max-width: 560px) { .signup-form__grid > * { grid-column: 1 / -1; } }
+  .signup-form__fields { display: grid; gap: var(--space-s); }
 
-  .signup-form label, .signup-form legend { display: grid; gap: var(--space-xs); font-weight: 700; font-size: var(--text-s); }
-  .signup-form fieldset { border: 0; padding: 0; display: grid; gap: var(--space-xs); }
+  .signup-form label, .signup-form legend { display: grid; gap: 0.35rem; font-size: var(--text-s); }
+  .signup-form fieldset { border: 0; padding: 0; display: grid; gap: 0.35rem; }
   .signup-form input:not([type='checkbox'], [type='radio']), .signup-form textarea {
     width: 100%;
-    padding: 0.8em 1em;
-    border: 1.5px solid var(--color-border);
+    padding: 0.65em 0.9em;
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-s);
     background: var(--color-bg);
-    font-weight: 400;
-    font-size: var(--text-m);
   }
   .signup-form input:focus, .signup-form textarea:focus { outline: 2px solid var(--color-accent); outline-offset: 0; border-color: transparent; }
 
-  .signup-form__options { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
-  .signup-form__option { display: inline-flex !important; align-items: center; gap: 0.5em !important; padding: 0.55em 1em; border: 1.5px solid var(--color-border); border-radius: var(--radius-button); background: var(--color-bg); cursor: pointer; font-weight: 600 !important; }
-  .signup-form__option:has(input:checked) { border-color: var(--color-accent); background: var(--color-accent-soft); }
+  .signup-form__options { display: flex; flex-wrap: wrap; gap: 0.35rem var(--space-m); }
+  .signup-form__option { display: inline-flex !important; align-items: center; gap: 0.45em !important; cursor: pointer; font-size: var(--text-m) !important; }
   .signup-form__option input { accent-color: var(--color-accent-strong); }
 
-  .signup-form__check { grid-template-columns: auto 1fr; align-items: start; font-weight: 400 !important; }
-  .signup-form__check input { margin-top: 0.3em; width: 1.1em; height: 1.1em; accent-color: var(--color-accent-strong); }
-  .signup-form button { justify-self: start; }
+  .signup-form__check { grid-template-columns: auto 1fr; align-items: start; }
+  .signup-form__check input { margin-top: 0.3em; width: 1.05em; height: 1.05em; accent-color: var(--color-accent-strong); }
+  .signup-form button { justify-self: start; min-width: 10rem; }
   .signup-form button:disabled { opacity: 0.6; cursor: wait; }
   .signup-form__status:empty { display: none; }
-  .signup-form__status.is-success { color: var(--color-success); font-weight: 700; }
+  .signup-form__status.is-success { color: var(--color-success); font-weight: 600; }
   .signup-form__status.is-error { color: var(--color-error); }
   .signup-form__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 </style>

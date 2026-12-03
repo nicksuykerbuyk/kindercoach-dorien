@@ -36,7 +36,7 @@ h1 { font-size: var(--text-xxl); }
 h2 { font-size: var(--text-xl); }
 h3 { font-size: var(--text-l); }
 p { text-wrap: pretty; }
-a { color: var(--color-primary); text-underline-offset: 0.15em; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; }
+a { color: var(--color-primary); text-underline-offset: 0.15em; text-decoration-color: var(--color-accent); }
 a:hover { color: var(--color-accent-strong); }
 
 /* Lopende tekst uit markdown of een CMS */
@@ -53,8 +53,8 @@ a:hover { color: var(--color-accent-strong); }
 .section--primary { background: var(--color-primary); color: var(--color-primary-contrast); }
 .section--primary a { color: inherit; }
 .stack > * + * { margin-top: var(--stack-space, var(--space-m)); }
-.eyebrow { font-family: var(--font-heading); font-size: var(--text-s); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent-strong); }
-.lead { font-size: var(--text-l); line-height: 1.6; color: var(--color-text-muted); }
+/* Klein geel kopje boven een titel, zoals "Over mij" op de oude site */
+.kicker { font-family: var(--font-heading); font-size: var(--text-l); font-weight: 600; color: var(--color-accent-strong); }
 
 /* Knoppen */
 .btn {
@@ -62,14 +62,12 @@ a:hover { color: var(--color-accent-strong); }
   padding: 0.8em 1.5em;
   border: 2px solid transparent;
   border-radius: var(--radius-button);
-  font-weight: 800; line-height: 1.2; text-decoration: none;
+  font-weight: 600; line-height: 1.2; text-decoration: none;
   cursor: pointer;
   transition: background-color 0.2s, color 0.2s, border-color 0.2s;
 }
 .btn--primary { background: var(--color-accent); color: var(--color-accent-contrast); }
-.btn--primary:hover { background: color-mix(in srgb, var(--color-accent) 82%, black); color: var(--color-accent-contrast); }
-.btn--dark { background: var(--color-primary); color: var(--color-primary-contrast); }
-.btn--dark:hover { background: color-mix(in srgb, var(--color-primary) 80%, white); color: var(--color-primary-contrast); }
+.btn--primary:hover { background: var(--color-accent-hover); color: var(--color-accent-contrast); }
 .btn--outline { border-color: currentColor; color: inherit; background: transparent; }
 .btn--outline:hover { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-primary-contrast); }
 
@@ -82,8 +80,7 @@ a:hover { color: var(--color-accent-strong); }
 .skip-link { position: absolute; left: 1rem; top: -100px; z-index: 100; background: var(--color-bg); padding: 0.5rem 1rem; }
 .skip-link:focus { top: 1rem; }
 
-/* Kaders en kenmerken van deze site */
-.card { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-l); box-shadow: var(--shadow-s); }
-.photo { border-radius: var(--radius-l); overflow: hidden; box-shadow: var(--shadow-m); }
-.photo img { width: 100%; height: 100%; object-fit: cover; }
-.split { display: grid; gap: var(--space-xl); align-items: center; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
+/* Tekst naast een foto, zoals op de oude site */
+.split { display: grid; gap: var(--space-xl); align-items: center; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.split__photo img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-l); }
+@media (max-width: 860px) { .split { grid-template-columns: 1fr; gap: var(--space-l); } }

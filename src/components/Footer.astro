@@ -1,67 +1,35 @@
 ---
+/** Footer zoals op de oude site: gecentreerd, naam, menu en copyright. */
 import { site } from '../site.config';
 
-const { contact, socials } = site;
 const year = new Date().getFullYear();
-const socialLinks = Object.entries(socials).filter(([, url]) => url);
-const labels: Record<string, string> = { facebook: 'Facebook', instagram: 'Instagram', linkedin: 'LinkedIn' };
 ---
 
 <footer class="site-footer">
-  <div class="container site-footer__grid">
-    <div class="stack" style="--stack-space: var(--space-xs)">
-      <p class="site-footer__name">{site.name}</p>
-      {contact.address.street && (
-        <p>
-          {contact.address.street}<br />
-          {contact.address.postalCode} {contact.address.city}
-        </p>
-      )}
-      {contact.vat && <p>Ondernemingsnummer: {contact.vat}</p>}
-    </div>
-
+  <div class="container site-footer__inner">
+    <a href="/" class="site-footer__name">{site.name}</a>
     <nav aria-label="Footermenu">
       <ul class="site-footer__nav">
         {site.nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        {site.headerCta && <li><a href={site.headerCta.href}>{site.headerCta.label}</a></li>}
       </ul>
     </nav>
-
-    <div class="stack" style="--stack-space: var(--space-xs)">
-      {contact.phone && <p><a href={`tel:${contact.phone.replace(/[^+\d]/g, '')}`}>{contact.phone}</a></p>}
-      {contact.email && <p><a href={`mailto:${contact.email}`}>{contact.email}</a></p>}
-      {socialLinks.length > 0 && (
-        <ul class="site-footer__socials">
-          {socialLinks.map(([name, url]) => (
-            <li><a href={url} target="_blank" rel="noopener">{labels[name] ?? name}</a></li>
-          ))}
-        </ul>
-      )}
+    <div class="site-footer__meta">
+      <p>© {year} {site.name} · <a href="/privacy/">Privacyverklaring</a></p>
+      {site.analytics.ga4Id && <p><button type="button" data-cookie-settings>Cookie-instellingen</button></p>}
+      <p>Website door <a href="https://billiebranding.be" target="_blank" rel="noopener">Billie Branding</a></p>
     </div>
-  </div>
-
-  <div class="container site-footer__bottom">
-    <p>© {year} {site.name}</p>
-    <ul>
-      <li><a href="/privacy">Privacyverklaring</a></li>
-      {site.analytics.ga4Id && <li><button type="button" data-cookie-settings>Cookie-instellingen</button></li>}
-      <li>Website door <a href="https://billiebranding.be" target="_blank" rel="noopener">Billie Branding</a></li>
-    </ul>
   </div>
 </footer>
 
 <style>
-  .site-footer { background: var(--color-primary); color: var(--color-primary-contrast); padding-top: var(--space-xl); font-size: var(--text-s); }
-  .site-footer a, .site-footer button { color: inherit; }
-  .site-footer__grid { display: grid; gap: var(--space-l); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-  .site-footer__name { font-family: var(--font-heading); font-weight: 700; font-size: var(--text-l); color: var(--color-accent); }
-  .site-footer__nav { list-style: none; padding: 0; display: grid; gap: var(--space-xs); }
-  .site-footer a { text-decoration-color: var(--color-accent); }
-  .site-footer__socials { display: flex; gap: var(--space-s); list-style: none; padding: 0; }
-  .site-footer__bottom {
-    display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-s);
-    margin-top: var(--space-xl); padding-block: var(--space-m);
-    border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
-  }
-  .site-footer__bottom ul { display: flex; flex-wrap: wrap; gap: var(--space-m); list-style: none; padding: 0; }
-  .site-footer__bottom button { background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 0.15em; }
+  .site-footer { padding-block: var(--space-xl) var(--space-l); text-align: center; border-top: 1px solid var(--color-border); }
+  .site-footer__inner { display: grid; justify-items: center; gap: var(--space-m); }
+  .site-footer__name { font-size: var(--text-l); color: var(--color-text); text-decoration: none; }
+  .site-footer__nav { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-xs) var(--space-l); list-style: none; padding: 0; }
+  .site-footer__nav a { color: var(--color-text); text-decoration: none; }
+  .site-footer__nav a:hover { color: var(--color-accent-strong); }
+  .site-footer__meta { font-size: var(--text-s); color: var(--color-text-muted); }
+  .site-footer__meta a, .site-footer__meta button { color: inherit; }
+  .site-footer__meta button { background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
 </style>

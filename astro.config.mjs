@@ -43,14 +43,14 @@ export default defineConfig({
       },
     },
     {
-      // Lopende tekst: Nunito, zacht en goed leesbaar.
+      // Lopende tekst: Public Sans (zoals op de oude site), lokaal uit @fontsource-variable/public-sans.
       provider: fontProviders.local(),
-      name: 'Nunito',
+      name: 'Public Sans',
       cssVariable: '--font-brand-body',
       fallbacks: ['system-ui', 'sans-serif'],
       options: {
         variants: [
-          { weight: '200 1000', style: 'normal', src: ['./node_modules/@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2'] },
+          { weight: '100 900', style: 'normal', src: ['./node_modules/@fontsource-variable/public-sans/files/public-sans-latin-wght-normal.woff2'] },
         ],
       },
     },
