@@ -1,0 +1,50 @@
+name: Afbeeldingen ophalen (tijdelijk)
+# Haalt de foto's van de oude WordPress-site binnen. Mag weg zodra ze in de repo staan.
+
+on:
+  push:
+    paths:
+      - .github/workflows/fetch-images.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download
+        run: |
+          set -e
+          mkdir -p src/assets/img
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+          for f in \
+            2025/04/natuurkampeerterreinen-banner.webp \
+            2023/12/Kindercoach-Dorien.jpg \
+            2023/12/Kindercoach-Dorien-1.jpg \
+            2023/12/Kindercoach-Dorien-2.jpg \
+            2023/12/Kindercoach-Dorien-3.jpg \
+            2023/12/Kindercoach-Dorien-4.jpg \
+            2023/12/Kindercoach-Dorien-5.jpg \
+            2025/04/Kindercoach-Dorien-Kampen-1.jpg \
+            2025/04/Kindercoach-Dorien-Kampen-2.jpg \
+            2025/04/Kindercoach-Dorien-Kampen-3.jpg ; do
+            out="src/assets/img/$(basename "$f")"
+            code="000"
+            for base in https://kindercoachdorien.be/wp-content/uploads https://cdn-kindercoach-dorien.b-cdn.net/wp-content/uploads; do
+              code=$(curl -sSL -A "$UA" -o "$out" -w "%{http_code}" "$base/$f" || true)
+              [ "$code" = "200" ] && break
+            done
+            echo "$code $f ($(stat -c %s "$out" 2>/dev/null || echo 0) bytes)"
+            if [ "$code" != "200" ]; then rm -f "$out"; fi
+          done
+          ls -la src/assets/img
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/assets/img
+          git diff --cached --quiet || git commit -m "Afbeeldingen van de oude site toegevoegd"
+          git push
