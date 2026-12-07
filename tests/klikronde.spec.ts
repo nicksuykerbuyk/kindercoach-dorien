@@ -10,7 +10,7 @@ const isLive = process.env.KLIKRONDE_LIVE === '1';
 
 /** Meldingen die niet van de site zelf komen (Turnstile in een testbrowser) */
 // Netwerkfouten worden apart getest (kapotte links en afbeeldingen)
-const ignoreConsole = (text: string) => /challenges\.cloudflare\.com|turnstile|Private Access Token|preloaded using link preload|^Failed to load resource/i.test(text);
+const ignoreConsole = (text: string) => /challenges\.cloudflare\.com|turnstile|Private Access Token|preloaded using link preload|^Failed to load resource|^%c/i.test(text);
 
 let pagesCache: string[] | undefined;
 async function sitePages(request: APIRequestContext): Promise<string[]> {
@@ -51,7 +51,12 @@ test('pagina\'s laden zonder fouten en zonder kapotte afbeeldingen', async ({ pa
     await test.step(path, async () => {
       const errors: string[] = [];
       page.on('pageerror', (e) => errors.push(e.message));
-      page.on('console', (m) => m.type() === 'error' && !ignoreConsole(m.text()) && errors.push(m.text()));
+      page.on('console', (m) => {
+        // Alleen meldingen van de site zelf; ingesloten diensten (Turnstile-iframe) loggen hun eigen ruis
+        const from = m.location()?.url ?? '';
+        const own = !from || from.startsWith(new URL(page.url() || 'about:blank', 'http://x').origin);
+        if (m.type() === 'error' && own && !ignoreConsole(m.text())) errors.push(m.text());
+      });
       await open(page, path);
       // Rustig naar beneden scrollen zodat ook uitgestelde (lazy) foto's laden
       const height = await page.evaluate(() => document.body.scrollHeight);
