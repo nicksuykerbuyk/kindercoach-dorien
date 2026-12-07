@@ -9,8 +9,9 @@ Dit is de Astro-starter van Billie Branding (of een klantsite die ervan afgeleid
 - **Klantgegevens alleen via `src/site.config.ts`.** Geen telefoonnummers, adressen of e-mailadressen hardcoderen in pagina's.
 - **Niets verzinnen** in klantteksten: alleen info die Nick gaf of die in de bronnen staat.
 - Componenten zijn `.astro` met scoped `<style>`. Geen extra frameworks (React, Tailwind, …) tenzij Nick erom vraagt.
+- Favicon: `public/favicon.svg` per klant aanpassen en daarna `npm run icons` (maakt het iPhone-icoon `apple-touch-icon.png`).
 - Lettertypes alleen via de Fonts API in `astro.config.mjs` (Astro host ze zelf). Nooit een `<link>` naar Google Fonts of een ander extern CDN (GDPR).
-- Foto's in `src/assets/` en tonen met `<Image>`/`<Picture>` uit `astro:assets`, altijd met een zinvolle `alt`. Originelen vooraf verkleinen tot max. ± 2400 px.
+- Foto's in `src/assets/` en tonen met `<Picture formats={['avif', 'webp']}>` uit `astro:assets` (kleinste bestanden), altijd met een zinvolle `alt`. Originelen vooraf verkleinen tot max. ± 2400 px.
 - Iets extern ingesloten (Maps, YouTube, …)? Domein toevoegen aan de CSP in `public/_headers` én aan `privacy.extraProcessors`.
 - Bij een overzet van een bestaande site: alle oude URL's doorverwijzen in `public/_redirects`.
 - Herhalende inhoud via de collecties in `src/content.config.ts`; eenmalige pagina's vrij in `src/pages/`.

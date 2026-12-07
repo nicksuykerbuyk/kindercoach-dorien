@@ -14,10 +14,11 @@ interface Props {
 }
 
 const { title, buttons = [], buttonsId } = Astro.props;
-const bg = await getImage({ src: banner, format: 'webp' });
+const [avif, webp] = await Promise.all([getImage({ src: banner, format: 'avif' }), getImage({ src: banner, format: 'webp' })]);
+const bgImage = `image-set(url(${avif.src}) type('image/avif'), url(${webp.src}) type('image/webp'))`;
 ---
 
-<section class="banner" style={`--banner-image: url(${bg.src})`}>
+<section class="banner" style={`--banner-image: ${bgImage}`}>
   <div class="container banner__inner">
     <h1>{title}</h1>
     <div class="banner__text"><slot /></div>
