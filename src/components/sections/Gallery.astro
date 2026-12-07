@@ -86,11 +86,11 @@ const large = await Promise.all(images.map((i) => getImage({ src: i.src, width: 
 
   /* Lightbox: schermvullend, foto in het midden */
   .gallery__dialog {
-    margin: 0; padding: 0; border: 0; background: transparent;
+    margin: 0; padding: 0; border: 0; background: rgb(20 18 16 / 0.92);
     width: 100vw; height: 100dvh; max-width: none; max-height: none;
   }
   .gallery__dialog[open] { display: grid; place-items: center; animation: gallery-fade 0.2s ease-out; }
-  .gallery__dialog::backdrop { background: rgb(20 18 16 / 0.9); }
+  .gallery__dialog::backdrop { background: transparent; }
   .gallery__figure {
     width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
     gap: var(--space-xs); padding: var(--space-l) var(--space-xl);
