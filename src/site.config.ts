@@ -5,6 +5,8 @@
 export const site = {
   /** Volledige URL zonder slash op het einde (nodig voor sitemap en canonical links) */
   url: 'https://kindercoachdorien.be',
+  /** workers.dev-adres; de automatische klikronde test hier zolang live false is */
+  previewUrl: 'https://kindercoach-dorien.nick-c6f.workers.dev',
   /**
    * false zolang het domein nog naar de oude WordPress-site wijst:
    * dan krijgt elke pagina noindex en wordt de preview niet geïndexeerd.

@@ -1,0 +1,36 @@
+/**
+ * Voor de klikronde op GitHub: bepaalt welk adres getest wordt en wacht tot
+ * Cloudflare de nieuwe versie online heeft (herkenbaar aan <meta name="build">).
+ * Schrijft KLIKRONDE_URL en KLIKRONDE_LIVE naar $GITHUB_ENV.
+ */
+import { readFile, appendFile } from 'node:fs/promises';
+
+const config = await readFile(new URL('../src/site.config.ts', import.meta.url), 'utf8');
+const pick = (key) => new RegExp(`\\b${key}:\\s*['"]([^'"]*)['"]`).exec(config)?.[1] ?? '';
+const live = !/\blive:\s*false\b/.test(config);
+const url = (process.env.KLIKRONDE_URL || (live ? pick('url') : pick('previewUrl'))).replace(/\/$/, '');
+const sha = process.env.EXPECTED_SHA;
+
+if (!url || /example\.be/.test(url)) {
+  console.log('Geen adres om te testen (nog niet live en geen previewUrl in site.config.ts).');
+  process.exit(1);
+}
+if (process.env.GITHUB_ENV) {
+  await appendFile(process.env.GITHUB_ENV, `KLIKRONDE_URL=${url}\nKLIKRONDE_LIVE=${live && !process.env.KLIKRONDE_URL ? 1 : 0}\n`);
+}
+console.log(`Te testen: ${url}${live ? ' (live)' : ' (preview)'}`);
+
+if (sha) {
+  const deadline = Date.now() + 15 * 60_000;
+  for (;;) {
+    const html = await fetch(`${url}/?klikronde=${Date.now()}`).then((r) => r.text()).catch(() => '');
+    const online = /<meta name="build" content="([^"]*)"/.exec(html)?.[1];
+    if (online === sha) break;
+    if (Date.now() > deadline) {
+      console.error(`De nieuwe versie (${sha.slice(0, 7)}) staat na 15 minuten nog niet online (nu: ${online?.slice(0, 7) ?? 'onbekend'}). Is de Cloudflare-build mislukt?`);
+      process.exit(1);
+    }
+    await new Promise((r) => setTimeout(r, 15_000));
+  }
+  console.log('Nieuwe versie staat online.');
+}

@@ -12,3 +12,6 @@ npm-debug.log*
 .env.*
 # os
 .DS_Store
+# klikronde
+playwright-report/
+test-results/

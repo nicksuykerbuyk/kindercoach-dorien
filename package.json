@@ -9,7 +9,8 @@
     "preview": "astro build && wrangler dev",
     "check": "astro check",
     "generate-types": "wrangler types",
-    "icons": "node scripts/make-icons.mjs"
+    "icons": "node scripts/make-icons.mjs",
+    "klikronde": "playwright test"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.10",
@@ -23,6 +24,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@playwright/test": "^1.63.0",
     "typescript": "^6.0.3"
   }
 }
