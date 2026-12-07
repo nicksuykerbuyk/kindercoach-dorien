@@ -4,6 +4,7 @@
  * Schrijft KLIKRONDE_URL en KLIKRONDE_LIVE naar $GITHUB_ENV.
  */
 import { readFile, appendFile } from 'node:fs/promises';
+import { execSync } from 'node:child_process';
 
 const config = await readFile(new URL('../src/site.config.ts', import.meta.url), 'utf8');
 const pick = (key) => new RegExp(`\\b${key}:\\s*['"]([^'"]*)['"]`).exec(config)?.[1] ?? '';
@@ -26,6 +27,14 @@ if (sha) {
     const html = await fetch(`${url}/?klikronde=${Date.now()}`).then((r) => r.text()).catch(() => '');
     const online = /<meta name="build" content="([^"]*)"/.exec(html)?.[1];
     if (online === sha) break;
+    // Staat er al een nóg nieuwere versie online (die deze commit bevat)? Dan ook goed.
+    if (online && /^[0-9a-f]{40}$/.test(online)) {
+      try {
+        execSync(`git merge-base --is-ancestor ${sha} ${online}`, { stdio: 'ignore' });
+        console.log(`Er staat al een nieuwere versie online (${online.slice(0, 7)}).`);
+        break;
+      } catch {}
+    }
     if (Date.now() > deadline) {
       console.error(`De nieuwe versie (${sha.slice(0, 7)}) staat na 15 minuten nog niet online (nu: ${online?.slice(0, 7) ?? 'onbekend'}). Is de Cloudflare-build mislukt?`);
       process.exit(1);
