@@ -13,6 +13,8 @@ const isLive = process.env.KLIKRONDE_LIVE === '1';
 const ignoreConsole = (text: string) => /challenges\.cloudflare\.com|turnstile|Private Access Token|preloaded using link preload|^Failed to load resource|^%c/i.test(text);
 
 let pagesCache: string[] | undefined;
+/** Pagina's uit de sitemap: die moeten vindbaar zijn (privacy e.d. mogen noindex) */
+const inSitemap = new Set<string>(['/']);
 async function sitePages(request: APIRequestContext): Promise<string[]> {
   if (pagesCache) return pagesCache;
   const paths = new Set<string>(['/']);
@@ -21,7 +23,7 @@ async function sitePages(request: APIRequestContext): Promise<string[]> {
   if (index.ok()) {
     for (const map of locs(await index.text())) {
       const res = await request.get(map);
-      if (res.ok()) locs(await res.text()).forEach((p) => paths.add(p));
+      if (res.ok()) locs(await res.text()).forEach((p) => (paths.add(p), inSitemap.add(p)));
     }
   }
   const privacy = await request.get('/privacy/');
@@ -68,7 +70,7 @@ test('pagina\'s laden zonder fouten en zonder kapotte afbeeldingen', async ({ pa
       );
       expect(broken, `kapotte afbeeldingen op ${path}`).toEqual([]);
       expect(await page.locator('h1').count(), `${path} moet precies één h1 hebben`).toBe(1);
-      if (isLive) {
+      if (isLive && inSitemap.has(path)) {
         expect(await page.locator('meta[name="robots"][content*="noindex"]').count(), `${path} staat live op noindex`).toBe(0);
       }
       expect(errors, `JavaScript-fouten op ${path}`).toEqual([]);
