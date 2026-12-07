@@ -22,3 +22,15 @@ Dit is de Astro-starter van Billie Branding (of een klantsite die ervan afgeleid
 - Secrets (`TURNSTILE_SECRET_KEY`, `SMTP_PASSWORD` of `BREVO_API_KEY`) staan als Secret in Cloudflare, nooit in de repo.
 - Publiceren gebeurt via de Cloudflare Worker die aan de repo gekoppeld is: elke push naar `main` gaat live, andere branches krijgen een previewlink.
 - Controleer na wijzigingen altijd met `npm run check` en `npm run build`.
+
+## Controle vóór je zegt dat iets klaar is
+
+Een screenshot is geen test. Klik alles echt aan op de preview (workers.dev), op desktopbreedte (± 1440 px) én op gsm-breedte (± 390 px):
+
+- Elke knop en link in header, footer en pagina's, **op elke pagina waar hij staat** (ook de homepage): gebeurt er zichtbaar iets en kom je op de juiste plek?
+- Gsm-menu: opent, sluit, de links werken.
+- Galerij: foto opent gecentreerd, vorige/volgende, pijltjestoetsen, sluiten met kruisje, Escape en klik ernaast.
+- Formulieren: verplichte velden, foutmeldingen, Turnstile zichtbaar. Een echte verzending gaat naar de mailbox van de klant: alleen na ok van Nick.
+- Cookiebanner: verschijnt, keuze blijft bewaard.
+
+Pas daarna "klaar" melden, en zeggen wat niet getest kon worden.
