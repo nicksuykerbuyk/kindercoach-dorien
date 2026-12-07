@@ -56,7 +56,8 @@ test('pagina\'s laden zonder fouten en zonder kapotte afbeeldingen', async ({ pa
       // Rustig naar beneden scrollen zodat ook uitgestelde (lazy) foto's laden
       const height = await page.evaluate(() => document.body.scrollHeight);
       for (let y = 0; y < height; y += 600) await page.mouse.wheel(0, 600).then(() => page.waitForTimeout(80));
-      await page.waitForLoadState('networkidle').catch(() => {});
+      // Turnstile blijft op de achtergrond verkeer maken, dus niet eindeloos wachten
+      await page.waitForLoadState('networkidle', { timeout: 5_000 }).catch(() => {});
       const broken = await page.evaluate(() =>
         Array.from(document.images).filter((i) => i.getAttribute('src') && i.complete && i.naturalWidth === 0).map((i) => i.currentSrc || i.src),
       );
