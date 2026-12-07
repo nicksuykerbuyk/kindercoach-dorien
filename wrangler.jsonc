@@ -15,12 +15,11 @@
 	// namespace_id is een vrij te kiezen getal, uniek binnen het Cloudflare-account (bv. 1000 + volgnummer klant).
 	"ratelimits": [
 		{ "name": "CONTACT_LIMITER", "namespace_id": "1005", "simple": { "limit": 3, "period": 60 } }
+	],
+	// www.kindercoachdorien.be wordt via een Redirect Rule in Cloudflare doorverwezen naar het hoofddomein.
+	"routes": [
+		{ "pattern": "kindercoachdorien.be", "custom_domain": true }
 	]
-	// Per klant, eens de site live mag:
-	// "routes": [
-	//   { "pattern": "kindercoachdorien.be", "custom_domain": true },
-	//   { "pattern": "www.kindercoachdorien.be", "custom_domain": true }
-	// ]
 	//
 	// Geheimen NIET hier, maar als Secret in Cloudflare:
 	//   TURNSTILE_SECRET_KEY + SMTP_PASSWORD (smtp) of BREVO_API_KEY (brevo)

@@ -10,7 +10,7 @@ export const site = {
    * dan krijgt elke pagina noindex en wordt de preview niet geïndexeerd.
    * Op true zetten bij de livegang.
    */
-  live: false,
+  live: true,
   name: 'Kindercoach Dorien',
   /** Standaard SEO-omschrijving, per pagina te overschrijven */
   description:
