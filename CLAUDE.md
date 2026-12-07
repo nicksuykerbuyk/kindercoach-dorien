@@ -35,3 +35,5 @@ Een screenshot is geen test. Klik alles echt aan op de preview (workers.dev), op
 - Cookiebanner: verschijnt, keuze blijft bewaard.
 
 Pas daarna "klaar" melden, en zeggen wat niet getest kon worden.
+
+**Automatische klikronde:** `tests/klikronde.spec.ts` draait na elke push naar `main` op GitHub (desktop + gsm) en mailt bij een fout. Lokaal: `KLIKRONDE_URL=<adres> npm run klikronde`. Vul `previewUrl` in `site.config.ts` in zolang de site niet live is. Ze vervangt de handmatige ronde niet: ze vangt technische fouten (dode links, knoppen die niets doen, lightbox, formuliercontrole, kapotte foto's, JavaScript-fouten), niet of iets logisch is voor een bezoeker.
