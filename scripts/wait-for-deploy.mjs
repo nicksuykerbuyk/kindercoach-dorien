@@ -1,6 +1,6 @@
 /**
  * Voor de klikronde op GitHub: bepaalt welk adres getest wordt en wacht tot
- * Cloudflare de nieuwe versie online heeft (herkenbaar aan <meta name="build">).
+ * Cloudflare de nieuwe versie online heeft (herkenbaar aan /build.txt).
  * Schrijft KLIKRONDE_URL en KLIKRONDE_LIVE naar $GITHUB_ENV.
  */
 import { readFile, appendFile } from 'node:fs/promises';
@@ -24,8 +24,11 @@ console.log(`Te testen: ${url}${live ? ' (live)' : ' (preview)'}`);
 if (sha) {
   const deadline = Date.now() + 15 * 60_000;
   for (;;) {
-    const html = await fetch(`${url}/?klikronde=${Date.now()}`).then((r) => r.text()).catch(() => '');
-    const online = /<meta name="build" content="([^"]*)"/.exec(html)?.[1];
+    const res = await fetch(`${url}/build.txt?klikronde=${Date.now()}`, {
+      headers: { 'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) BillieBranding-Klikronde', Accept: 'text/plain,*/*' },
+    }).catch((e) => ({ ok: false, status: String(e) }));
+    const online = res.ok ? (await res.text()).trim() : undefined;
+    if (!res.ok) console.log(`build.txt: ${res.status}`);
     if (online === sha) break;
     // Staat er al een nóg nieuwere versie online (die deze commit bevat)? Dan ook goed.
     if (online && /^[0-9a-f]{40}$/.test(online)) {
