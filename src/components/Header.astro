@@ -32,7 +32,19 @@ const hasForm = ['/ontspanningslesjes/', '/kampen/'].includes(current);
           </li>
         ))}
       </ul>
-      {site.headerCta && <a class="site-header__cta" href={hasForm ? '#inschrijven' : site.headerCta.href}>{site.headerCta.label}</a>}
+      {site.headerCta && hasForm && <a class="site-header__cta" href="#inschrijven">{site.headerCta.label}</a>}
+      {site.headerCta && !hasForm && (
+        <div class="cta-menu">
+          <button class="site-header__cta" type="button" aria-expanded="false" aria-controls="cta-menu-list">
+            {site.headerCta.label}
+          </button>
+          <ul id="cta-menu-list" class="cta-menu__list" hidden>
+            {site.headerCta.choices.map((c) => (
+              <li><a href={c.href}>{c.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      )}
     </nav>
   </div>
 </header>
@@ -52,6 +64,24 @@ const hasForm = ['/ontspanningslesjes/', '/kampen/'].includes(current);
     nav?.classList.toggle('is-open', !open);
     header?.classList.toggle('is-menu-open', !open);
   });
+  // Keuzelijstje "Kind inschrijven" (pagina's zonder formulier)
+  const ctaBtn = document.querySelector<HTMLButtonElement>('.cta-menu > button');
+  const ctaList = document.getElementById('cta-menu-list');
+  const setCta = (open: boolean) => {
+    ctaBtn?.setAttribute('aria-expanded', String(open));
+    if (ctaList) ctaList.hidden = !open;
+  };
+  ctaBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setCta(ctaBtn.getAttribute('aria-expanded') !== 'true');
+  });
+  document.addEventListener('click', (e) => {
+    if (!(e.target as Element).closest('.cta-menu')) setCta(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { setCta(false); ctaBtn?.focus(); }
+  });
+
   nav?.querySelectorAll('a').forEach((a) =>
     a.addEventListener('click', () => {
       toggle?.setAttribute('aria-expanded', 'false');
@@ -86,11 +116,26 @@ const hasForm = ['/ontspanningslesjes/', '/kampen/'].includes(current);
   .site-nav ul a { color: inherit; text-decoration: none; }
   .site-nav ul a:hover, .site-nav ul a[aria-current='page'] { color: var(--color-accent); }
   .site-header__cta {
+    font: inherit; border: 0; cursor: pointer;
     padding: 0.55em 1.5em; border-radius: var(--radius-button);
     background: var(--color-bg); color: var(--color-text); text-decoration: none;
     transition: background-color 0.2s;
   }
   .site-header__cta:hover { background: var(--color-accent); color: var(--color-accent-contrast); }
+
+  .cta-menu { position: relative; }
+  .cta-menu__list {
+    position: absolute; right: 0; top: calc(100% + var(--space-xs));
+    min-width: 100%; list-style: none; margin: 0; padding: var(--space-xs) 0;
+    background: var(--color-bg); color: var(--color-text);
+    border-radius: var(--radius-m); box-shadow: var(--shadow-m);
+  }
+  .cta-menu__list[hidden] { display: none; }
+  .cta-menu__list a {
+    display: block; padding: var(--space-xs) var(--space-m);
+    color: inherit; text-decoration: none; white-space: nowrap;
+  }
+  .cta-menu__list a:hover, .cta-menu__list a:focus-visible { color: var(--color-accent-strong); background: var(--color-bg-alt); }
 
   .site-header__toggle { display: none; background: none; border: 0; padding: 0.75rem; cursor: pointer; color: inherit; }
   .site-header__burger, .site-header__burger::before, .site-header__burger::after {
@@ -114,5 +159,6 @@ const hasForm = ['/ontspanningslesjes/', '/kampen/'].includes(current);
     }
     .site-nav.is-open { display: flex; }
     .site-nav ul { flex-direction: column; gap: var(--space-s); }
+    .cta-menu__list { position: static; margin-top: var(--space-xs); }
   }
 </style>

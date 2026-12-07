@@ -44,8 +44,17 @@ export const site = {
   /**
    * Knop rechts in de header (optioneel, zet op null om te verbergen).
    * Op pagina's met een inschrijvingsformulier springt hij naar dat formulier.
+   * Op de andere pagina's (home, privacy) opent hij een keuzelijstje met de formulieren.
    */
-  headerCta: { label: 'Kind inschrijven', href: '/#inschrijven' } as { label: string; href: string } | null,
+  headerCta: {
+    label: 'Kind inschrijven',
+    /** Link in de footer: de inschrijfknoppen op de homepage */
+    href: '/#inschrijven',
+    choices: [
+      { label: 'Ontspanningslesjes', href: '/ontspanningslesjes/#inschrijven' },
+      { label: 'Kampen', href: '/kampen/#inschrijven' },
+    ],
+  } as { label: string; href: string; choices: { label: string; href: string }[] } | null,
 
   socials: {
     facebook: '',
