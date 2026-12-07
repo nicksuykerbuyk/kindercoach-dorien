@@ -24,23 +24,57 @@ const large = await Promise.all(images.map((i) => getImage({ src: i.src, width: 
 </ul>
 
 <dialog class="gallery__dialog" aria-label="Foto vergroot">
-  <button type="button" class="gallery__close" aria-label="Sluiten">×</button>
-  <img alt="" />
+  <figure class="gallery__figure">
+    <img alt="" />
+    <figcaption class="gallery__count" aria-live="polite"></figcaption>
+  </figure>
+  <button type="button" class="gallery__btn gallery__close" aria-label="Sluiten">×</button>
+  <button type="button" class="gallery__btn gallery__nav gallery__prev" aria-label="Vorige foto">‹</button>
+  <button type="button" class="gallery__btn gallery__nav gallery__next" aria-label="Volgende foto">›</button>
 </dialog>
 
 <script>
   const dialog = document.querySelector<HTMLDialogElement>('.gallery__dialog');
   const big = dialog?.querySelector('img');
-  document.querySelectorAll<HTMLAnchorElement>('[data-gallery-item]').forEach((a) =>
+  const count = dialog?.querySelector<HTMLElement>('.gallery__count');
+  const items = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-gallery-item]'));
+  let current = 0;
+
+  const show = (i: number) => {
+    if (!big || !count) return;
+    current = (i + items.length) % items.length;
+    big.src = items[current].href;
+    big.alt = items[current].dataset.alt ?? '';
+    count.textContent = `${current + 1} / ${items.length}`;
+  };
+
+  items.forEach((a, i) =>
     a.addEventListener('click', (e) => {
-      if (!dialog || !big) return;
+      if (!dialog) return;
       e.preventDefault();
-      big.src = a.href;
-      big.alt = a.dataset.alt ?? '';
+      show(i);
       dialog.showModal();
     }),
   );
-  dialog?.addEventListener('click', () => dialog.close());
+
+  dialog?.querySelector('.gallery__close')?.addEventListener('click', () => dialog.close());
+  dialog?.querySelector('.gallery__prev')?.addEventListener('click', () => show(current - 1));
+  dialog?.querySelector('.gallery__next')?.addEventListener('click', () => show(current + 1));
+  // Klik naast de foto (op de donkere achtergrond) sluit de lightbox
+  dialog?.addEventListener('click', (e) => {
+    if (e.target === dialog || (e.target as Element).classList.contains('gallery__figure')) dialog.close();
+  });
+  dialog?.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') show(current - 1);
+    if (e.key === 'ArrowRight') show(current + 1);
+  });
+  // Vegen op gsm
+  let startX = 0;
+  dialog?.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+  dialog?.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+  });
 </script>
 
 <style>
@@ -49,11 +83,36 @@ const large = await Promise.all(images.map((i) => getImage({ src: i.src, width: 
   .gallery a { display: block; aspect-ratio: 5 / 4; border-radius: var(--radius-m); overflow: hidden; }
   .gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s, opacity 0.2s; }
   .gallery a:hover img { transform: scale(1.03); }
-  .gallery__dialog { border: 0; padding: 0; background: transparent; max-width: min(92vw, 60rem); max-height: 92vh; overflow: visible; }
-  .gallery__dialog::backdrop { background: rgb(20 18 16 / 0.85); }
-  .gallery__dialog img { max-height: 88vh; width: auto; margin-inline: auto; border-radius: var(--radius-m); }
-  .gallery__close {
-    position: absolute; top: -0.75rem; right: -0.75rem; width: 2.5rem; height: 2.5rem; border-radius: 50%;
-    border: 0; background: var(--color-bg); color: var(--color-text); font-size: 1.5rem; cursor: pointer;
+
+  /* Lightbox: schermvullend, foto in het midden */
+  .gallery__dialog {
+    margin: 0; padding: 0; border: 0; background: transparent;
+    width: 100vw; height: 100dvh; max-width: none; max-height: none;
   }
+  .gallery__dialog[open] { display: grid; place-items: center; animation: gallery-fade 0.2s ease-out; }
+  .gallery__dialog::backdrop { background: rgb(20 18 16 / 0.9); }
+  .gallery__figure {
+    width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: var(--space-xs); padding: var(--space-l) var(--space-xl);
+  }
+  .gallery__dialog img {
+    max-width: 100%; max-height: calc(100dvh - 6rem); width: auto; height: auto;
+    object-fit: contain; border-radius: var(--radius-m);
+  }
+  .gallery__count { color: var(--color-primary-contrast); font-size: var(--text-s); opacity: 0.8; }
+  .gallery__btn {
+    position: absolute; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%;
+    border: 0; background: var(--color-bg); color: var(--color-text); font-size: 1.75rem; line-height: 1; cursor: pointer;
+    transition: background-color 0.2s;
+  }
+  .gallery__btn:hover, .gallery__btn:focus-visible { background: var(--color-accent); color: var(--color-accent-contrast); }
+  .gallery__close { top: var(--space-s); right: var(--space-s); }
+  .gallery__nav { top: 50%; transform: translateY(-50%); }
+  .gallery__prev { left: var(--space-s); }
+  .gallery__next { right: var(--space-s); }
+  @media (max-width: 600px) {
+    .gallery__figure { padding: var(--space-xl) var(--space-xs); }
+    .gallery__nav { top: auto; bottom: var(--space-s); transform: none; }
+  }
+  @keyframes gallery-fade { from { opacity: 0; } to { opacity: 1; } }
 </style>
