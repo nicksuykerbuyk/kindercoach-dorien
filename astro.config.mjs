@@ -5,6 +5,8 @@ import sitemap from '@astrojs/sitemap';
 import { site } from './src/site.config';
 
 export default defineConfig({
+  // Commit van deze build (Cloudflare Workers Builds), zichtbaar op /build.txt voor de automatische klikronde.
+  vite: { define: { __BUILD_ID__: JSON.stringify(process.env.WORKERS_CI_COMMIT_SHA ?? 'lokaal') } },
   site: site.url,
   // Pagina's worden vooraf als HTML gebouwd; enkel /api/contact draait als Worker.
   output: 'static',
