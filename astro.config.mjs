@@ -10,6 +10,9 @@ export default defineConfig({
   output: 'static',
   // Geen sessies nodig (scheelt een KV-namespace per site).
   session: false,
+  // Pagina's vooraf laden zodra een link in beeld komt (ook op gsm), zodat een klik meteen opent.
+  // Alleen de HTML wordt opgehaald; Astro slaat het over bij "databesparing" of trage verbindingen.
+  prefetch: { prefetchAll: true, defaultStrategy: 'viewport' },
   // Afbeeldingen worden tijdens de build geoptimaliseerd, geen Cloudflare Images nodig.
   adapter: cloudflare({ imageService: 'compile' }),
   integrations: [

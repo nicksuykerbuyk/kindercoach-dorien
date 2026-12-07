@@ -46,6 +46,19 @@ const large = await Promise.all(images.map((i) => getImage({ src: i.src, width: 
     big.src = items[current].href;
     big.alt = items[current].dataset.alt ?? '';
     count.textContent = `${current + 1} / ${items.length}`;
+    preloadNeighbours();
+  };
+
+  // Vorige en volgende foto alvast laden, zodat bladeren meteen gaat
+  const preloaded = new Set<string>();
+  const preloadNeighbours = () => {
+    [current - 1, current + 1].forEach((i) => {
+      const href = items[(i + items.length) % items.length]?.href;
+      if (href && !preloaded.has(href)) {
+        preloaded.add(href);
+        new Image().src = href;
+      }
+    });
   };
 
   items.forEach((a, i) =>
