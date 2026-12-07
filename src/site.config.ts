@@ -78,10 +78,10 @@ export const site = {
       providerName: 'MXroute',
     },
     /**
-     * Turnstile site key (publiek). Dit is de testsleutel van Cloudflare,
-     * die altijd slaagt: vervangen door de echte sleutel vóór de livegang.
+     * Turnstile site key (publiek): widget "Kindercoach Dorien" in Cloudflare
+     * (domeinen kindercoachdorien.be + workers.dev-preview).
      */
-    turnstileSiteKey: '1x00000000000000000000AA',
+    turnstileSiteKey: '0x4AAAAAAGkU-Io4gD3dz0P3',
   },
 
   /**
